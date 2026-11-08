@@ -18,7 +18,8 @@ FROM alpine:3.23.7
 
 RUN addgroup -S harmonygroup && adduser -S harmonyuser -G harmonygroup
 WORKDIR /app
-RUN apk --no-cache add ca-certificates tzdata
+# Alpine fixes CVE-2026-4738 in zlib 1.4-r0.
+RUN apk --no-cache add ca-certificates tzdata 'zlib>=1.4-r0'
 
 COPY --from=builder --chown=harmonyuser:harmonygroup /app/web .
 COPY --from=builder --chown=harmonyuser:harmonygroup /app/migrate .
